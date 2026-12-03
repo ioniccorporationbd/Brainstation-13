@@ -3,39 +3,23 @@
 import { useTranslation } from "@/i18n/LanguageProvider";
 import Link from "next/link";
 import Image from "next/image";
+import { MapPin, Globe, Phone, Mail } from "lucide-react";
 import {
-  MapPin,
-  Globe,
-  Clock,
-  Phone,
-  MessageCircle,
-  Mail,
-  ShieldCheck,
-} from "lucide-react";
+  COMPANY_CONTACT,
+  COMPANY_OFFICES,
+  type OfficeLocation,
+} from "@/config/companyContact";
 
 /* ------------------------------------------------------------------ *
  * Global component — mounted in app/layout.tsx by OurOfficesGate, so
  * it renders site-wide.
  *
- * Redesign: two identical, compact cards, each carrying the complete
- * verified IONIC Corporation contact card (source:
- * ioniccorporation.com/contact) — logo, company name, address,
- * website, office hours, sales/accounts/customer-care numbers, email
- * and 24/7 support. Magnetic Solution Limited design system
+ * Two compact cards, one per approved office (Head Office / Corporate
+ * Office). Every contact value comes from the centralized
+ * src/config/companyContact.ts module — no contact literals here.
+ * Magnetic Solution Limited design system
  * (#C91F28 red / black / white) preserved.
  * ------------------------------------------------------------------ */
-
-// Verified contact details — https://ioniccorporation.com/contact
-const OFFICE = {
-  name: "IONIC Corporation",
-  address: "House #18, Road #01, Proschim Rayarbag, Jattrabari, Dhaka-1362, Bangladesh",
-  sales: { dial: "+8801958442200", label: "01958442200" },
-  accounts: { dial: "+8801911142320", label: "01911142320" },
-  care: { dial: "+8801511142320", label: "01511142320" },
-  email: "ioniccorporation@gmail.com",
-  website: "https://ioniccorporation.com",
-  websiteLabel: "ioniccorporation.com",
-} as const;
 
 const linkCls =
   "font-medium text-[#0A0A0A] underline-offset-2 transition-colors duration-200 hover:text-[#C91F28] hover:underline";
@@ -62,21 +46,30 @@ function Detail({
   );
 }
 
-function OfficeCard({ compact }: { compact: boolean }) {
+function OfficeCard({
+  compact,
+  office,
+}: {
+  compact: boolean;
+  office: OfficeLocation;
+}) {
   const { t } = useTranslation();
   return (
-    <article className="group flex min-w-0 flex-col rounded-2xl border border-[#E7E7EA] bg-white p-5 shadow-[0_1px_2px_rgba(10,10,10,0.04)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C91F28]/60 hover:shadow-[0_18px_40px_rgba(201,31,40,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6 md:p-7">
-      {/* Header — official logo + badge */}
+    <article
+      data-office-card={office.label}
+      className="group flex min-w-0 flex-col rounded-2xl border border-[#E7E7EA] bg-white p-5 shadow-[0_1px_2px_rgba(10,10,10,0.04)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-[#C91F28]/60 hover:shadow-[0_18px_40px_rgba(201,31,40,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-6 md:p-7"
+    >
+      {/* Header — official logo + office badge */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F0F0F2] pb-4">
         <Image
-          src="/brand/ionic-corporation-logo.png"
-          alt="IONIC Corporation"
-          width={833}
-          height={313}
+          src="/images/brand/magnetic-logo.png"
+          alt={COMPANY_CONTACT.name}
+          width={720}
+          height={180}
           className="h-8 w-auto md:h-9"
         />
         <span className="rounded-full bg-[#C91F28]/10 px-2.5 py-0.5 text-[10.5px] font-semibold uppercase tracking-normal text-[#C91F28]">
-          {t("Headquarters")}
+          {t(office.label)}
         </span>
       </div>
 
@@ -88,50 +81,41 @@ function OfficeCard({ compact }: { compact: boolean }) {
             : "mt-4 text-[20px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#0A0A0A] md:text-[22px]"
         }
       >
-        {OFFICE.name}
+        {COMPANY_CONTACT.name}
       </h3>
 
-      {/* Complete contact details */}
+      {/* Complete contact details — all values from the central config */}
       <div className="mt-4 flex flex-1 flex-col gap-2.5">
         <Detail icon={MapPin} label={t("Address")}>
-          {OFFICE.address}
+          {office.address}
         </Detail>
         <Detail icon={Globe} label={t("Website")}>
-          <a href={OFFICE.website} target="_blank" rel="noopener noreferrer" className={linkCls}>
-            {OFFICE.websiteLabel}
-          </a>
-        </Detail>
-        <Detail icon={Clock} label={t("Office Hours")}>
-          {t("Saturday–Friday, 9 AM – 7 PM")}
-        </Detail>
-        <Detail icon={Phone} label={t("Sales")}>
-          <a href={`tel:${OFFICE.sales.dial}`} className={linkCls}>
-            {OFFICE.sales.label}
-          </a>
-        </Detail>
-        <Detail icon={Phone} label={t("Accounts")}>
-          <a href={`tel:${OFFICE.accounts.dial}`} className={linkCls}>
-            {OFFICE.accounts.label}
-          </a>
-        </Detail>
-        <Detail icon={MessageCircle} label={t("Customer Care / WhatsApp")}>
           <a
-            href={`https://wa.me/${OFFICE.care.dial.replace("+", "")}`}
+            href={COMPANY_CONTACT.website}
             target="_blank"
             rel="noopener noreferrer"
             className={linkCls}
           >
-            {OFFICE.care.label}
+            {COMPANY_CONTACT.websiteLabel}
           </a>
         </Detail>
-        <Detail icon={Mail} label={t("Email")}>
-          <a href={`mailto:${OFFICE.email}`} className={`${linkCls} [overflow-wrap:anywhere]`}>
-            {OFFICE.email}
-          </a>
-        </Detail>
-        <Detail icon={ShieldCheck} label={t("Support")}>
-          {t("24/7 Customer Support")}
-        </Detail>
+        {COMPANY_CONTACT.phones.map((phone) => (
+          <Detail key={phone.tel} icon={Phone} label={t("Mobile")}>
+            <a href={`tel:${phone.tel}`} className={linkCls}>
+              {phone.display}
+            </a>
+          </Detail>
+        ))}
+        {COMPANY_CONTACT.emails.map((email) => (
+          <Detail key={email.mailto} icon={Mail} label={t("Email")}>
+            <a
+              href={`mailto:${email.mailto}`}
+              className={`${linkCls} [overflow-wrap:anywhere]`}
+            >
+              {email.display}
+            </a>
+          </Detail>
+        ))}
       </div>
 
       {/* Footer CTA — identical in both cards */}
@@ -167,8 +151,9 @@ export default function OurOfficesSection({ compact = false }: { compact?: boole
         </div>
 
         <div className="mt-8 grid gap-5 md:mt-11 md:grid-cols-2 md:gap-6">
-          <OfficeCard compact={compact} />
-          <OfficeCard compact={compact} />
+          {COMPANY_OFFICES.map((office) => (
+            <OfficeCard key={office.label} compact={compact} office={office} />
+          ))}
         </div>
       </div>
     </section>

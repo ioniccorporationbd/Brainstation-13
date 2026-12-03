@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getTranslator } from "@/i18n/server";
 import { ArrowRight, Check, Phone } from "lucide-react";
+import { COMPANY_CONTACT } from "@/config/companyContact";
 
 const industries = [
   "Bank & Fin-Tech Industries",
@@ -159,11 +160,11 @@ export async function SharePointPurchaseCTASection() {
           </Link>
 
           <a
-            href="tel:+8809612345678"
+            href={`tel:${COMPANY_CONTACT.phones[0].tel}`}
             className="inline-flex items-center justify-center gap-2 rounded-full border border-[#c91f28] px-8 py-4 text-[15px] font-bold text-[#c91f28] transition duration-300 hover:bg-[#c91f28] hover:text-white"
           >
             <Phone size={16} strokeWidth={2.2} />
-            +880 96 1234 5678
+            {COMPANY_CONTACT.phones[0].display}
           </a>
         </div>
       </div>

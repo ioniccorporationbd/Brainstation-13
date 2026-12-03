@@ -7,6 +7,7 @@ import { LanguageProvider } from "@/i18n/LanguageProvider";
 import { getLocale } from "@/i18n/server";
 import { HTML_LANG } from "@/i18n/config";
 import { SITE_URL, SITE_NAME, OG_IMAGE } from "@/i18n/seo";
+import { COMPANY_CONTACT } from "@/config/companyContact";
 
 const META: Record<"bn" | "en", { title: string; description: string }> = {
   bn: {
@@ -77,8 +78,31 @@ function SiteStructuredData({ locale }: { locale: "bn" | "en" }) {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME[locale],
+        alternateName: COMPANY_CONTACT.name,
         url: `${SITE_URL}/`,
         logo: { "@type": "ImageObject", url: logo, width: 1200, height: 630 },
+        email: COMPANY_CONTACT.primaryEmail.mailto,
+        telephone: COMPANY_CONTACT.primaryPhone.tel,
+        address: [
+          {
+            "@type": "PostalAddress",
+            streetAddress: COMPANY_CONTACT.headOffice.streetAddress,
+            addressLocality: COMPANY_CONTACT.headOffice.addressLocality,
+            addressCountry: COMPANY_CONTACT.headOffice.addressCountry,
+          },
+          {
+            "@type": "PostalAddress",
+            streetAddress: COMPANY_CONTACT.corporateOffice.streetAddress,
+            addressLocality: COMPANY_CONTACT.corporateOffice.addressLocality,
+            addressCountry: COMPANY_CONTACT.corporateOffice.addressCountry,
+          },
+        ],
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: COMPANY_CONTACT.primaryPhone.tel,
+          email: COMPANY_CONTACT.primaryEmail.mailto,
+          availableLanguage: ["en", "bn"],
+        },
       },
       {
         "@type": "WebSite",

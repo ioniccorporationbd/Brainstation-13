@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale } from "./server";
 import type { Locale } from "./config";
+import { COMPANY_CONTACT } from "@/config/companyContact";
 
 /**
  * Single source of truth for SEO defaults used by every route's
@@ -10,7 +11,7 @@ import type { Locale } from "./config";
 
 /** Override with NEXT_PUBLIC_SITE_URL in the deploy environment. */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || "https://magneticsolutionlimited.com"
+  process.env.NEXT_PUBLIC_SITE_URL || COMPANY_CONTACT.website
 ).replace(/\/+$/, "");
 
 export const SITE_NAME: Record<Locale, string> = {
