@@ -9,6 +9,7 @@ import {
   GraduationCap,
   HeartHandshake,
 } from "lucide-react";
+import ContactLine from "@/components/contact/ContactLine";
 
 import CareerApplyForm from "./CareerApplyForm";
 
@@ -245,6 +246,7 @@ export default async function CareerPage() {
             <p className="mt-4 text-[15px] md:text-[16px] leading-[1.6] text-[#52525B] md:text-[16.5px] text-pretty">{t("Send your details for the role that fits you best. We review every application and reply when there is a match.")}</p>
             <p className="mt-6 rounded-xl border border-[#ececec] bg-[#fafafa] px-5 py-4 text-[14.5px] leading-[1.6] text-[#52525B] text-pretty">{t("Applying for a role not listed? Choose")}{" "}
               <strong className="text-black">{t("General application")}</strong>{t("and tell us what you do best.")}</p>
+            <ContactLine label={t("For career-related inquiries, email us at")} />
           </div>
           <CareerApplyForm roles={roles.map((role) => role.title)} />
         </div>

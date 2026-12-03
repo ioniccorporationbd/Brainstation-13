@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useTranslation } from "@/i18n/LanguageProvider";
 import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { COMPANY_CONTACT } from "@/config/companyContact";
 
 type Values = {
   name: string;
@@ -102,7 +103,7 @@ export default function CareerApplyForm({ roles }: { roles: string[] }) {
         </span>
         <h3 className="mt-4 text-black font-semibold text-[20px] leading-[1.3] tracking-[-0.01em] sm:text-[20px] md:text-[22px] lg:text-[22px]">{t("Application received")}</h3>
         <p className="mt-2 text-[15px] md:text-[16px] leading-[1.6] text-[#52525B] text-pretty">{t("Thank you,")}{values.name.split(" ")[0] || "there"}{t(". Your application for")}<strong className="text-black">{t(values.role)}</strong>{t("has been recorded on our server and reviewed by our hiring team.")}</p>
-        <p className="mt-3 rounded-lg bg-[#fafafa] px-4 py-3 text-[12.5px] font-medium text-[#52525B] text-pretty">{t("Reference:")}{reference || "—"}{t("· No email is sent automatically because a public mailbox is not configured for this site yet.")}</p>
+        <p className="mt-3 rounded-lg bg-[#fafafa] px-4 py-3 text-[12.5px] font-medium text-[#52525B] text-pretty">{t("Reference:")}{reference || "—"}{t("· For any follow-up, email")}{" "}<a href={`mailto:${COMPANY_CONTACT.primaryEmail.mailto}`} className="font-semibold text-[#c91f28] underline-offset-2 hover:underline">{COMPANY_CONTACT.primaryEmail.display}</a>{t("and we will reply.")}</p>
         <button
           type="button"
           onClick={() => {

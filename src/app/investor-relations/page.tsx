@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import ContactLine from "@/components/contact/ContactLine";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getTranslator();
@@ -209,6 +210,7 @@ export default async function InvestorRelationsPage() {
                 <Mail size={15} />{t("Investor contact")}</p>
               <h2 className="max-sm:mx-auto max-sm:text-center mt-3 text-black font-semibold text-[clamp(24px,6.9vw,29px)] leading-[1.12] tracking-[-0.03em] sm:text-[36px] md:text-[40px] lg:text-[44px]">{t("Need a specific disclosure?")}</h2>
               <p className="mt-3 max-w-[520px] text-[15px] md:text-[16px] leading-[1.6] text-[#52525B] text-pretty">{t("Send the requirement and your organisation details through the contact form. Requests are answered with documents and a named point of contact.")}</p>
+              <ContactLine label={t("For investor-related inquiries, email us at")} />
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
               <Link

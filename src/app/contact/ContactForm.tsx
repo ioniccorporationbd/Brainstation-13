@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useTranslation } from "@/i18n/LanguageProvider";
+import { COMPANY_CONTACT } from "@/config/companyContact";
 import { AlertCircle, CheckCircle2, ChevronDown, Loader2, Send } from "lucide-react";
 
 type Values = {
@@ -143,7 +144,7 @@ export default function ContactForm() {
         <h3 className="mt-5 text-black font-semibold text-[20px] leading-[1.3] tracking-[-0.01em] sm:text-[20px] md:text-[22px] lg:text-[22px]">{t("Message received")}</h3>
         <p className="mt-3 max-w-[420px] text-[15px] md:text-[16px] leading-[1.6] text-[#52525B] text-pretty">{t("Thank you,")}{values.name.split(" ")[0] || "there"}{t(". Your message has been recorded on our server with reference")}{" "}
           <strong className="break-all text-black">{reference || "—"}</strong>{" "}{t("and is waiting for the team.")}</p>
-        <p className="mt-3 max-w-[420px] text-[13px] leading-[1.6] text-[#52525B] text-pretty">{t("No email is sent automatically because a public mailbox is not configured for this site yet — the reference above is proof the submission was stored.")}</p>
+        <p className="mt-3 max-w-[420px] text-[13px] leading-[1.6] text-[#52525B] text-pretty">{t("No email is sent automatically — the reference above is proof the submission was stored. For a direct reply, email")}{" "}<a href={`mailto:${COMPANY_CONTACT.primaryEmail.mailto}`} className="font-semibold text-[#c91f28] underline-offset-2 hover:underline">{COMPANY_CONTACT.primaryEmail.display}</a>{t("and the team will respond.")}</p>
         <button
           type="button"
           onClick={() => {

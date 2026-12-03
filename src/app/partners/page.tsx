@@ -14,6 +14,7 @@ import {
   Users,
   Workflow,
 } from "lucide-react";
+import ContactLine from "@/components/contact/ContactLine";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getTranslator();
@@ -229,6 +230,7 @@ export default async function PartnersPage() {
             <div>
               <h2 className="max-sm:mx-auto max-sm:text-center text-black font-semibold text-[clamp(24px,6.9vw,29px)] leading-[1.12] tracking-[-0.03em] sm:text-[36px] md:text-[40px] lg:text-[44px]">{t("Partnering with us on a programme?")}</h2>
               <p className="mt-3 max-w-[520px] text-[15px] md:text-[16px] leading-[1.6] text-[#52525B] text-pretty">{t("Tell us the scope, the platform and who else is involved. We will confirm what we can own and how the interfaces are managed.")}</p>
+              <ContactLine label={t("For partnership inquiries, email us at")} />
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
               <Link

@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Users,
 } from "lucide-react";
+import ContactLine from "@/components/contact/ContactLine";
 
 import CallForm from "./CallForm";
 
@@ -147,6 +148,7 @@ export default async function ScheduleACallPage() {
                 <CalendarDays size={15} />{t("Prefer to write?")}</p>
               <h2 className="mt-3 font-semibold leading-[1.12] tracking-[-0.03em] text-black text-[clamp(24px,6.9vw,29px)] sm:text-[36px] md:text-[40px] lg:text-[44px] text-balance">{t("Send details, skip the booking")}</h2>
               <p className="mt-3 max-w-[520px] text-[15px] leading-[1.6] text-[#55585e] md:text-[16px]">{t("A written brief is often faster than a call. Use the contact page and the team replies with questions or a proposed plan.")}</p>
+              <ContactLine label={t("For a direct reply, email us at")} />
             </div>
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
               <Link

@@ -10,6 +10,7 @@ import {
   Users,
   Wrench,
 } from "lucide-react";
+import ContactLine from "@/components/contact/ContactLine";
 
 import PartnerForm from "./PartnerForm";
 
@@ -227,6 +228,7 @@ export default async function JoinAsPartnerPage() {
             <p className="text-[13px] font-bold uppercase tracking-normal text-[#c91f28] max-sm:text-center">{t("Apply")}</p>
             <h2 className="max-sm:mx-auto max-sm:text-center mt-4 text-black font-semibold text-[clamp(24px,6.9vw,29px)] leading-[1.12] tracking-[-0.03em] sm:text-[36px] md:text-[40px] lg:text-[44px]">{t("Start the conversation")}</h2>
             <p className="mt-4 text-[15px] md:text-[16px] leading-[1.6] text-[#52525B] md:text-[16.5px] text-pretty">{t("Tell us about your business and the kind of partnership you have in mind. Our partnerships team reviews every application.")}</p>
+            <ContactLine label={t("For partnership inquiries, email us at")} />
             <p className="mt-6 rounded-xl border border-[#ececec] bg-[#fafafa] px-5 py-4 text-[14.5px] leading-[1.6] text-[#52525B] text-pretty">{t("We don’t publish partner logos or client names we cannot verify — every partnership on this site is one we can stand behind.")}</p>
           </div>
           <PartnerForm models={models.map((model) => model.name)} />

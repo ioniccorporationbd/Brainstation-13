@@ -156,11 +156,11 @@ export default async function OurOfficesPage() {
               <ShieldCheck size={17} strokeWidth={1.9} />
             </span>
             <p className="text-[14.5px] leading-[1.6] text-[#52525B] text-pretty">
-              <strong className="font-semibold text-black">{t("Verified information only.")}</strong>{" "}{t("A public street address, branch office list, office phone number and office email address have not been verified for Magnetic Solution Limited, so they are intentionally not published here rather than invented. Locations listed by a previous brand are not presented as ours. Write to us through the")}{" "}
+              <strong className="font-semibold text-black">{t("Verified information only.")}</strong>{" "}{t("Our head office and corporate office addresses, direct phone numbers and email address are published in the offices section below and on the")}{" "}
               <Link
                 href="/contact"
                 className="font-semibold text-[#c91f28] hover:text-[#a71920]"
-              >{t("contact page")}</Link>{" "}{t("and our team will confirm current details.")}</p>
+              >{t("contact page")}</Link>{t(". Our team will confirm any further details.")}</p>
           </div>
         </div>
       </section>
