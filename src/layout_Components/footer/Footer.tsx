@@ -330,7 +330,11 @@ export default async function Footer() {
         <section className="mt-[35px] flex flex-col gap-5 border-t border-white/10 pt-[31px] md:flex-row md:items-center md:justify-between">
           <p className="text-[13px] font-medium text-white/80">{t("© 2026 Magnetic Solution Limited. All rights reserved.")}</p>
 
-          <span className="text-[13px] font-medium text-white/60 transition-colors duration-200 hover:text-[#C91F28]">{t("Privacy Policy")}</span>
+          {/* No approved Privacy Policy page exists in the project yet, so this
+              stays plain text — no hover/link affordance that promises a page
+              which is not there. Replace with a <Link href="/privacy-policy">
+              once approved policy content is published. */}
+          <span className="text-[13px] font-medium text-white/60">{t("Privacy Policy")}</span>
         </section>
       </div>
 
