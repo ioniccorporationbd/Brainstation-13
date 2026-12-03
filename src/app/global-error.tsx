@@ -1,7 +1,24 @@
 "use client";
 
-import { useTranslation } from "@/i18n/LanguageProvider";
+import {
+  HTML_LANG,
+  LOCALE_COOKIE,
+  defaultLocale,
+  normalizeLocale,
+  type Locale,
+} from "@/i18n/config";
+import { tFor } from "@/i18n/translate";
 import { COMPANY_CONTACT } from "@/config/companyContact";
+
+/** This boundary replaces the root layout, so the language provider is gone —
+ *  read the persisted locale straight from the cookie instead. */
+function readLocale(): Locale {
+  if (typeof document === "undefined") return defaultLocale;
+  const match = document.cookie.match(
+    new RegExp(`(?:^|;\\s*)${LOCALE_COOKIE}=([^;]*)`),
+  );
+  return match ? normalizeLocale(decodeURIComponent(match[1])) : defaultLocale;
+}
 
 /**
  * Last-resort boundary. Replaces the root layout, so it must render
@@ -14,9 +31,10 @@ export default function GlobalError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  const { t } = useTranslation();
+  const locale = readLocale();
+  const t = tFor(locale);
   return (
-    <html lang="en">
+    <html lang={HTML_LANG[locale]}>
       <body>
         <style>{`
           :root { color-scheme: light; }
@@ -117,8 +135,23 @@ export default function GlobalError({
           }
           .ge-contact a:hover { color: #c91f28; }
           .ge-contact .lbl { color: #52525B; font-weight: 500; margin-right: 6px; }
-          .ge-note { margin-top: 30px; font-size: 13.5px; color: #8a8f98; }
-          .ge-note a { color: #000000; font-weight: 600; text-underline-offset: 4px; text-decoration-color: #c91f28; }
+          .ge-note { margin-top: 22px; font-size: 13.5px; color: #8a8f98; }
+          /* The "Contact our team" action keeps a 44px-tall tap area without
+             changing the visual weight of the note line. */
+          .ge-note a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            margin: -12px 0;
+            padding: 0 2px;
+            color: #000000;
+            font-weight: 600;
+            text-underline-offset: 4px;
+            text-decoration-color: #c91f28;
+          }
+          .ge-note a:focus-visible,
+          .ge-contact a:focus-visible,
+          .ge-btn:focus-visible { outline: 2px solid #c91f28; outline-offset: 2px; }
           .ge-note a:hover { color: #c91f28; }
         `}</style>
         <main className="ge-wrap">
@@ -155,7 +188,9 @@ export default function GlobalError({
               {COMPANY_CONTACT.primaryEmail.display}
             </a>
           </div>
-          <p className="ge-note">{t("Need help?")}<a href="/contact">{t("Contact our team")}</a>
+          <p className="ge-note">
+            {t("Need help?")}{" "}
+            <a href="/contact">{t("Contact our team")}</a>
           </p>
         </main>
       </body>
