@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslation } from "@/i18n/LanguageProvider";
+import { COMPANY_CONTACT } from "@/config/companyContact";
 
 /**
  * Last-resort boundary. Replaces the root layout, so it must render
@@ -97,6 +98,25 @@ export default function GlobalError({
           .ge-btn-primary:hover { background: #a71920; border-color: #a71920; }
           .ge-btn-secondary { background: #ffffff; color: #000000; border: 1px solid #ececec; }
           .ge-btn-secondary:hover { border-color: #c91f28; color: #c91f28; }
+          .ge-contact {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 4px 26px;
+            margin-top: 16px;
+          }
+          .ge-contact a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            font-size: 14.5px;
+            font-weight: 600;
+            color: #000000;
+            text-decoration: none;
+          }
+          .ge-contact a:hover { color: #c91f28; }
+          .ge-contact .lbl { color: #52525B; font-weight: 500; margin-right: 6px; }
           .ge-note { margin-top: 30px; font-size: 13.5px; color: #8a8f98; }
           .ge-note a { color: #000000; font-weight: 600; text-underline-offset: 4px; text-decoration-color: #c91f28; }
           .ge-note a:hover { color: #c91f28; }
@@ -124,6 +144,16 @@ export default function GlobalError({
             >{t("Try Again")}</button>
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href="/" className="ge-btn ge-btn-secondary">{t("Back to Home")}</a>
+          </div>
+          <div className="ge-contact">
+            <a href={`tel:${COMPANY_CONTACT.primaryPhone.tel}`} aria-label={`${t("Call us")} ${COMPANY_CONTACT.primaryPhone.display}`}>
+              <span className="lbl">{t("Call us")}:</span>
+              {COMPANY_CONTACT.primaryPhone.display}
+            </a>
+            <a href={`mailto:${COMPANY_CONTACT.primaryEmail.mailto}`} aria-label={`${t("Email us")} ${COMPANY_CONTACT.primaryEmail.display}`}>
+              <span className="lbl">{t("Email us")}:</span>
+              {COMPANY_CONTACT.primaryEmail.display}
+            </a>
           </div>
           <p className="ge-note">{t("Need help?")}<a href="/contact">{t("Contact our team")}</a>
           </p>

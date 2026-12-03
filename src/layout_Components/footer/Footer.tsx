@@ -1,6 +1,9 @@
 import Image from "next/image";
+import { Globe, Mail, Phone } from "lucide-react";
 import { getTranslator } from "@/i18n/server";
 import Link from "next/link";
+
+import { COMPANY_CONTACT } from "@/config/companyContact";
 
 const industriesLeft = [
   { label: "Fintech", href: "/industries/fintech" },
@@ -177,7 +180,36 @@ export default async function Footer() {
 
             <p className="mt-[22px] max-w-[320px] text-[15px] font-normal leading-[1.55] text-white/70 md:text-[16px]">{t("AI-ready software service company specializing in resource augmentation. We deliver 10X faster solutions for startups, SMEs, and Enterprises across Fintech, Pharma, Retail & Distribution.")}</p>
 
-            <div className="mt-[22px] flex items-center gap-[24px]">
+            <div className="mt-[18px] flex flex-col">
+              <a
+                href={`tel:${COMPANY_CONTACT.primaryPhone.tel}`}
+                aria-label={`${t("Call us")} ${COMPANY_CONTACT.primaryPhone.display}`}
+                className="group flex min-h-[44px] items-center gap-[10px] text-[14.5px] font-medium text-white/75 transition-colors duration-200 hover:text-white"
+              >
+                <Phone size={15} strokeWidth={2} className="shrink-0 text-[#C91F28]" aria-hidden />
+                <span>{COMPANY_CONTACT.primaryPhone.display}</span>
+              </a>
+              <a
+                href={`mailto:${COMPANY_CONTACT.primaryEmail.mailto}`}
+                aria-label={`${t("Email us")} ${COMPANY_CONTACT.primaryEmail.display}`}
+                className="group flex min-h-[44px] items-center gap-[10px] text-[14.5px] font-medium text-white/75 transition-colors duration-200 hover:text-white"
+              >
+                <Mail size={15} strokeWidth={2} className="shrink-0 text-[#C91F28]" aria-hidden />
+                <span className="min-w-0 break-words">{COMPANY_CONTACT.primaryEmail.display}</span>
+              </a>
+              <a
+                href={COMPANY_CONTACT.website}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${t("Visit our website")} ${COMPANY_CONTACT.websiteLabel}`}
+                className="group flex min-h-[44px] items-center gap-[10px] text-[14.5px] font-medium text-white/75 transition-colors duration-200 hover:text-white"
+              >
+                <Globe size={15} strokeWidth={2} className="shrink-0 text-[#C91F28]" aria-hidden />
+                <span>{COMPANY_CONTACT.websiteLabel}</span>
+              </a>
+            </div>
+
+            <div className="mt-[18px] flex items-center gap-[24px]">
               {socialItems.map((item) => (
                 <Link
                   key={item.label}

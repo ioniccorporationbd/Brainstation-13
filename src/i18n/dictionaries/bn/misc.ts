@@ -70,4 +70,9 @@ export const misc: Dict = {
   "Please check the highlighted fields.": "চিহ্নিত ঘরগুলো যাচাই করুন।",
   "Your message could not be recorded. Please try again.": "আপনার বার্তা সংরক্ষণ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
   "Network error — your message was not sent. Please try again.": "নেটওয়ার্ক সমস্যা — আপনার বার্তা পাঠানো হয়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "Call or Email Directly": "সরাসরি ফোন বা ইমেইল করুন",
+  "Reach our team directly — no form needed.": "কোনো ফর্ম ছাড়াই সরাসরি আমাদের টিমের সঙ্গে যোগাযোগ করুন।",
+  "Call us": "ফোন করুন",
+  "Email us": "ইমেইল করুন",
+  "Visit our website": "আমাদের ওয়েবসাইট ভিজিট করুন",
 };
