@@ -27,23 +27,43 @@ const linkCls =
 function Detail({
   icon: Icon,
   label,
+  href,
+  external,
   children,
 }: {
   icon: typeof MapPin;
   label: string;
+  href?: string;
+  external?: boolean;
   children: React.ReactNode;
 }) {
-  return (
-    <div className="flex items-start gap-2.5">
-      <span className="mt-[2px] inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#C91F28]/[0.08] text-[#C91F28]">
+  const body = (
+    <>
+      <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#C91F28]/[0.08] text-[#C91F28]">
         <Icon size={13.5} strokeWidth={2.1} />
       </span>
-      <p className="min-w-0 text-[14px] leading-[1.45] text-[#0A0A0A] break-words md:text-[14.5px]">
+      <span className="min-w-0 text-[14px] leading-[1.45] text-[#0A0A0A] break-words md:text-[14.5px]">
         <span className="mr-1 text-[#6B6B73]">{label}:</span>
         {children}
-      </p>
-    </div>
+      </span>
+    </>
   );
+
+  /* Link rows are the whole 44px-tall row, so the clickable area matches the
+     touch-target standard instead of the 22px text line. */
+  if (href) {
+    return (
+      <a
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className="flex min-h-[44px] items-start gap-2.5 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C91F28] focus-visible:ring-offset-2"
+      >
+        {body}
+      </a>
+    );
+  }
+
+  return <div className="flex min-h-[44px] items-start gap-2.5">{body}</div>;
 }
 
 function OfficeCard({
@@ -89,31 +109,17 @@ function OfficeCard({
         <Detail icon={MapPin} label={t("Address")}>
           {office.address}
         </Detail>
-        <Detail icon={Globe} label={t("Website")}>
-          <a
-            href={COMPANY_CONTACT.website}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkCls}
-          >
-            {COMPANY_CONTACT.websiteLabel}
-          </a>
+        <Detail icon={Globe} label={t("Website")} href={COMPANY_CONTACT.website} external>
+          <span className={linkCls}>{COMPANY_CONTACT.websiteLabel}</span>
         </Detail>
         {COMPANY_CONTACT.phones.map((phone) => (
-          <Detail key={phone.tel} icon={Phone} label={t("Mobile")}>
-            <a href={`tel:${phone.tel}`} className={linkCls}>
-              {phone.display}
-            </a>
+          <Detail key={phone.tel} icon={Phone} label={t("Mobile")} href={`tel:${phone.tel}`}>
+            <span className={linkCls}>{phone.display}</span>
           </Detail>
         ))}
         {COMPANY_CONTACT.emails.map((email) => (
-          <Detail key={email.mailto} icon={Mail} label={t("Email")}>
-            <a
-              href={`mailto:${email.mailto}`}
-              className={`${linkCls} [overflow-wrap:anywhere]`}
-            >
-              {email.display}
-            </a>
+          <Detail key={email.mailto} icon={Mail} label={t("Email")} href={`mailto:${email.mailto}`}>
+            <span className={`${linkCls} [overflow-wrap:anywhere]`}>{email.display}</span>
           </Detail>
         ))}
       </div>
