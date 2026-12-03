@@ -37,43 +37,30 @@ const resourceLinks = [
   { label: "Events", href: "/media" },
 ];
 
-const socialItems = [
-  {
-    label: "Facebook",
-    href: "https://facebook.com",
-    image: "/images/social/facebook.svg",
-    width: 11,
-    height: 20,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://linkedin.com",
-    image: "/images/social/linkedin.svg",
-    width: 18,
-    height: 18,
-  },
-  {
-    label: "Twitter X",
-    href: "https://x.com",
-    image: "/images/social/twitter-x.svg",
-    width: 19,
-    height: 19,
-  },
-  {
-    label: "YouTube",
-    href: "https://youtube.com",
-    image: "/images/social/youtube.svg",
-    width: 21,
-    height: 16,
-  },
-  {
-    label: "Medium",
-    href: "https://medium.com",
-    image: "/images/social/medium.svg",
-    width: 18,
-    height: 18,
-  },
+/* No official Magnetic Solution Limited profile URLs have been provided yet.
+   An entry with `href: null` is deliberately hidden in the footer instead of
+   linking to a generic platform homepage (facebook.com, linkedin.com, ...
+   are not our accounts). Drop the verified URL into `href` to restore the
+   icon - the markup needs no other change. */
+type SocialItem = {
+  label: string;
+  href: string | null;
+  image: string;
+  width: number;
+  height: number;
+};
+
+const socialItems: SocialItem[] = [
+  { label: "Facebook", href: null, image: "/images/social/facebook.svg", width: 11, height: 20 },
+  { label: "LinkedIn", href: null, image: "/images/social/linkedin.svg", width: 18, height: 18 },
+  { label: "Twitter X", href: null, image: "/images/social/twitter-x.svg", width: 19, height: 19 },
+  { label: "YouTube", href: null, image: "/images/social/youtube.svg", width: 21, height: 16 },
+  { label: "Medium", href: null, image: "/images/social/medium.svg", width: 18, height: 18 },
 ];
+
+const liveSocialItems = socialItems.filter(
+  (item): item is SocialItem & { href: string } => Boolean(item.href),
+);
 
 const complianceItems = [
   { label: "GDPR", image: "/images/footer/compliance-gdpr.svg", width: 64, height: 64 },
@@ -209,25 +196,28 @@ export default async function Footer() {
               </a>
             </div>
 
-            <div className="mt-[18px] flex items-center gap-[24px]">
-              {socialItems.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  aria-label={t(item.label)}
-                  className="inline-flex h-[22px] items-center justify-center opacity-80 transition-opacity duration-200 hover:opacity-100"
-                >
-                  <Image
-                    src={item.image}
-                    alt={item.label}
-                    width={item.width}
-                    height={item.height}
-                    className="h-auto w-auto object-contain"
-                  />
-                </Link>
-              ))}
-            </div>
+            {liveSocialItems.length > 0 && (
+              <div className="mt-[18px] flex items-center gap-[13px]">
+                {liveSocialItems.map((item) => (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t(item.label)}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-md opacity-80 transition-opacity duration-200 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C91F28] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0A0A0A]"
+                  >
+                    <Image
+                      src={item.image}
+                      alt={item.label}
+                      width={item.width}
+                      height={item.height}
+                      className="h-auto w-auto object-contain"
+                    />
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Industries */}

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslator, getLocale } from "@/i18n/server";
 import { pageMetadata } from "@/i18n/seo";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Activity,
@@ -181,9 +182,13 @@ export default async function Page() {
             </div>
           </div>
           <div className="overflow-hidden rounded-2xl border border-[#ececec]">
-            <img
+            <Image
               src="/hero/slide-1b-mobile-payments.jpg"
               alt={t("Mobile payments product shown on a phone")}
+              width={960}
+              height={720}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              priority
               className="h-[280px] w-full object-cover md:h-[420px] lg:h-[480px]"
             />
           </div>
