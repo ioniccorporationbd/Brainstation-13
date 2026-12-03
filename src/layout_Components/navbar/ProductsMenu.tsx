@@ -72,6 +72,14 @@ export default function ProductsMenu({ closeMenu, mobile = false }: Props) {
   if (mobile) {
     return (
       <div className="space-y-5">
+        <Link
+          href="/products"
+          onClick={closeMenu}
+          className="flex min-h-[44px] items-center justify-between rounded-[10px] bg-[#fdeaea] px-3 text-[15px] font-semibold text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        >
+          {t("View all products")}
+          <ArrowRight size={16} />
+        </Link>
         <MobileGroup title={t("Education")} links={education} closeMenu={closeMenu} />
         <MobileGroup title={t("LMS")} links={lms} closeMenu={closeMenu} disabled />
         <MobileGroup title={t("AI Solution")} links={aiSolution} closeMenu={closeMenu} disabled />
@@ -88,6 +96,14 @@ export default function ProductsMenu({ closeMenu, mobile = false }: Props) {
           <div className="block">
             <h2 className="text-[22px] font-semibold leading-[28px] text-[#050b18] text-balance">{t("Products")}</h2>
             <p className="mt-[13px] max-w-[500px] text-[14px] font-normal leading-[22px] text-[#5f6674]">{t("Purpose-built products for fintech, healthcare, learning and education — engineered to scale.")}</p>
+            <Link
+              href="/products"
+              onClick={closeMenu}
+              className="mt-[16px] inline-flex min-h-[44px] items-center gap-[6px] text-[14px] font-semibold text-primary transition-colors hover:text-[#a71920] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              {t("View all products")}
+              <ArrowRight size={15} />
+            </Link>
           </div>
 
           <div className="mt-[39px] border-t border-[#d5d5d5] pt-[22px]">
